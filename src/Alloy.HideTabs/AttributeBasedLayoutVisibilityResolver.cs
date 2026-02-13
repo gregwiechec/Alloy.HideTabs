@@ -27,13 +27,19 @@ namespace Alloy.HideTabs
                         {
                             result.Add(showAttr.TabName);
                         }
-                        continue;
                     }
-                    if (attribute is HideTabWhenPropertyEqualsAttribute hideAttr)
+                    else if (attribute is HideTabWhenPropertyEqualsAttribute hideAttr)
                     {
                         if (hideAttr.Value.Equals(content.Property[property.Name].Value) == true)
                         {
                             result.Add(hideAttr.TabName);
+                        }
+                    }
+                    else if (attribute is ShowTabWhenPropertyInRangeAttribute rangeAttr)
+                    {
+                        if (!(rangeAttr.Value as object[])?.Any(x => x.Equals(content.Property[property.Name].Value)) ?? false)
+                        {
+                            result.Add(rangeAttr.TabName);
                         }
                     }
                 }
@@ -58,13 +64,19 @@ namespace Alloy.HideTabs
                         {
                             result.Add(showAttr.PropertyName);
                         }
-                        continue;
                     }
-                    if (attribute is HidePropertyWhenValueEquals hideAttr)
+                    else if (attribute is HidePropertyWhenValueEquals hideAttr)
                     {
                         if (hideAttr.Value.Equals(content.Property[property.Name].Value) == true)
                         {
                             result.Add(hideAttr.PropertyName);
+                        }
+                    }
+                    else if (attribute is ShowPropertyWhenValueInRangeAttribute rangeAttr)
+                    {
+                        if (!(rangeAttr.Value as object[])?.Any(x => x.Equals(content.Property[property.Name].Value)) ?? false)
+                        {
+                            result.Add(rangeAttr.PropertyName);
                         }
                     }
                 }
